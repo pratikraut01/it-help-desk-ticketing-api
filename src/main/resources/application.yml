@@ -1,0 +1,31 @@
+server:
+  port: 8080
+
+spring:
+  application:
+    name: it-help-desk-ticketing-api
+  datasource:
+    url: jdbc:h2:mem:helpdesk;DB_CLOSE_DELAY=-1;DB_CLOSE_ON_EXIT=FALSE
+    driver-class-name: org.h2.Driver
+    username: sa
+    password:
+  jpa:
+    hibernate:
+      ddl-auto: update
+    show-sql: true
+    properties:
+      hibernate:
+        format_sql: true
+  h2:
+    console:
+      enabled: true
+
+jwt:
+  secret: your-256-bit-secret-key-change-in-production-minimum-32-chars
+  expiration-ms: 86400000
+
+app:
+  sla:
+    low-hours: 72
+    medium-hours: 24
+    high-hours: 4
